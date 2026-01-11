@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coffee House Zaqatala</title>
+  <meta name="theme-color" content="#1c0f0a" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body data-smooth="true">
+  <!-- Custom cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- Ambient glow & grain -->
+  <div class="ambient"></div>
+  <div class="grain"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">☕</span>
+      <span class="name">Coffee House Zaqatala</span>
+    </div>
+    <nav class="nav">
+      <a href="#home">Ana səhifə</a>
+      <a href="menu.html">Menyu</a>
+      <a href="#specials">Spesiallar</a>
+      <a href="#about">Haqqımızda</a>
+      <a href="gallery.html">Qalereya</a>
+      <a href="#contact">Əlaqə</a>
+      <a href="#reserve" class="reserve-link">Rezervasiya</a>
+    </nav>
+    <div class="social">
+      <a href="https://instagram.com/coffeehouse.zaqatala" target="_blank" aria-label="Instagram" class="icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
+          <circle cx="17.5" cy="6.5" r="1.5" />
+        </svg>
+      </a>
+      <a href="https://www.tiktok.com/@coffeehouse.zaqatala" target="_blank" aria-label="TikTok" class="icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path
+            d="M17 5.24c1.05 1 2.33 1.66 3.73 1.91v3.06c-1.56-.22-3.03-.83-4.29-1.74v6.24c0 3.23-2.71 5.78-5.94 5.28-2.47-.37-4.34-2.52-4.44-5.02-.12-3.16 2.41-5.77 5.55-5.77.31 0 .62 .03 .92 .09v3.13c-.29-.09-.59-.14-.9-.14-1.61 0-2.92 1.31-2.92 2.92s1.31 2.92 2.92 2.92 2.92-1.31 2.92-2.92V3h2.55c.13.84.54 1.63 1.2 2.24Z" />
+        </svg>
+      </a>
+      <a href="https://www.google.com/maps/place/COFFE+HOUSE+ZAQATALA/@41.6295366,46.6300471,17z" target="_blank"
+        aria-label="Google Maps" class="icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor">
+          <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+          <circle cx="12" cy="11" r="2.5" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <img class="layer layer-1"
+        src="https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1600&auto=format&fit=crop"
+        alt="Coffee interior">
+      <img class="layer layer-2"
+        src="https://images.unsplash.com/photo-1459755486867-bf4b58047fa6?q=80&w=1600&auto=format&fit=crop"
+        alt="Latte art">
+      <div class="overlay"></div>
+    </div>
+    <div class="hero-content">
+      <h1 class="headline">Zaqatalanın isti dadı — hər qurtumda</h1>
+      <p class="sub">Tünd tonlar, isti işıqlar və premium qəhvə təcrübəsi.</p>
+      <div class="cta">
+        <a href="menu.html" class="btn primary">Menyunu gör</a>
+        <a href="feedback.html" class="btn ghost">Təklif & Şikayət</a>
+      </div>
+      <div class="scroll-indicator"><span></span> Aşağı sürüş</div>
+    </div>
+  </section>
+
+
+  <!-- Specials -->
+  <section id="specials" class="section specials">
+    <div class="section-head">
+      <h2>Bu günün spesialları</h2>
+      <p>Gündəlik seçilmiş dəstlər və endirimlər.</p>
+    </div>
+    <div class="specials-wrap">
+      <article class="special-card reveal">
+        <div class="ribbon">Yeni</div>
+        <h3>Karamel Latte + Kroassan</h3>
+        <p>Şirin karamel notları və təzə kroassanla mükəmməl səhər dəsti.</p>
+        <span class="deal">7 AZN</span>
+      </article>
+      <article class="special-card reveal">
+        <div class="ribbon">Endirim</div>
+        <h3>Americano + Brownie</h3>
+        <p>Güclü dad və şokoladlı desertlə balanslı təcrübə.</p>
+        <span class="deal">6 AZN</span>
+      </article>
+      <article class="special-card reveal">
+        <div class="ribbon">Seçilmiş</div>
+        <h3>Cappuccino + Cheesecake</h3>
+        <p>Kremli cappuccino ilə yüngül cheesecake — klassik kombinasiya.</p>
+        <span class="deal">9 AZN</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section about">
+    <div class="section-head">
+      <h2>Haqqımızda</h2>
+      <p>Zaqatalanın ürəyində tünd tonlarda müasir interyer və keyfiyyətli dənələr.</p>
+    </div>
+    <div class="about-wrap">
+      <div class="about-text reveal">
+        <p>Bizim üçün qəhvə bir içkidən daha artığıdır — atmosfer, ritm və xatirə yaradır. Hər fincan diqqətlə seçilmiş
+          dənələrdən, peşəkar barista toxunuşu ilə hazırlanır.</p>
+        <p>İşıqların istiliyi, musiqinin yumşaqlığı və qoxunun dərinliyi — sənə lazım olan fasiləni veririk.</p>
+      </div>
+      <div class="about-photo reveal">
+        <img src="https://images.unsplash.com/photo-1514515426085-08f29c045cda?q=80&w=1600&auto=format&fit=crop"
+          alt="Interior mood">
+      </div>
+    </div>
+    <div class="features reveal">
+      <div class="feature">
+        <span class="icon-bullet">★</span>
+        <div><strong>Keyfiyyətli dənələr:</strong> Seçilmiş regionlardan.</div>
+      </div>
+      <div class="feature">
+        <span class="icon-bullet">♪</span>
+        <div><strong>Atmosfer:</strong> İsti işıqlar, yumşaq musiqi.</div>
+      </div>
+      <div class="feature">
+        <span class="icon-bullet">☕</span>
+        <div><strong>Barista sənəti:</strong> Hər fincanda dəqiqlik.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery slider -->
+  <section id="gallery" class="section gallery">
+    <div class="section-head">
+      <h2>Qalereya</h2>
+      <p>Məkandan anlar və latte art.</p>
+    </div>
+    <div class="slider reveal">
+      <button class="slide-btn prev" aria-label="Previous">‹</button>
+      <div class="slides">
+        <div class="slide"><img src="https://media-cdn.tripadvisor.com/media/photo-m/1280/1b/6e/5f/de/rest-room.jpg"
+            alt="Corner seat"></div>
+        <div class="slide"><img src="https://media-cdn.tripadvisor.com/media/photo-m/1280/1b/6e/5f/d3/cappuccino.jpg"
+            alt="Espresso shot"></div>
+        <div class="slide"><img
+            src="https://avatars.mds.yandex.net/get-altay/1938323/2a00000173013b71a5c6f760eba0e7a7db13/XXXL"
+            alt="Latte art"></div>
+        <div class="slide"><img
+            src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/6e/5f/c7/iced-latte.jpg?w=1100&h=-1&s=1"
+            alt="Bar counter"></div>
+        <div class="slide"><img
+            src="https://avatars.mds.yandex.net/get-altay/2384894/2a00000173e4175374f89041cce48e81175a/L_height"
+            alt="Dessert plate"></div>
+        <div class="slide"><img
+            src="https://avatars.mds.yandex.net/get-altay/4437246/2a00000177ea41f8386caf85ae231f057656/XXXL"
+            alt="Warm lights"></div>
+      </div>
+      <button class="slide-btn next" aria-label="Next">›</button>
+    </div>
+    <div class="slider-dots"></div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="gallery.html" class="btn ghost">Bütün Qalereyanı Gör →</a>
+    </div>
+  </section>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const slides = document.querySelectorAll('.slides .slide');
+      const prevBtn = document.querySelector('.slide-btn.prev');
+      const nextBtn = document.querySelector('.slide-btn.next');
+      let currentIndex = 0;
+
+      function updateSlider() {
+        const offset = -currentIndex * 100; // hər slaydı 100% sola sürüşdür
+        document.querySelector('.slides').style.transform = `translateX(${offset}%)`;
+      }
+
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateSlider();
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < slides.length - 1) {
+          currentIndex++;
+          updateSlider();
+        }
+      });
+
+      updateSlider(); // başlanğıc vəziyyət
+    });
+  </script>
+
+
+  <!-- Reviews -->
+  <section id="reviews" class="section reviews">
+    <div class="section-head">
+      <h2>Müştərilərimiz nə deyir?</h2>
+      <p>Sizin fikirləriniz bizi daha yaxşı edir.</p>
+    </div>
+
+    <div id="reviews-container" class="reviews-grid reveal">
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">Leyla M.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">"Zaqatalada ən sevdiyim məkan! Qəhvələr çox dadlı, mühit isə əvəzolunmazdır. Dostlarla
+          görüşmək üçün idealdır."</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">Rəşad Ə.</span>
+          <span class="review-stars">★★★★☆</span>
+        </div>
+        <p class="review-text">"Personal çox diqqətlidir. Cheesecake çox təzə və dadlı idi. Axşamlar yer tapmaq çətin
+          olsa da, dəyər."</p>
+      </div>
+    </div>
+
+    <!-- Embedded Feedback Form -->
+    <div class="feedback-embed reveal">
+      <h3>Öz rəyini yaz</h3>
+      <form id="feedback-form">
+        <div class="star-rating">
+          <input type="radio" id="star5" name="rating" value="5" /><label for="star5" title="Əla">★</label>
+          <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="Yaxşı">★</label>
+          <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="Orta">★</label>
+          <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="Pis">★</label>
+          <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="Çox pis">★</label>
+        </div>
+
+        <input type="text" name="name" placeholder="Adınız" required>
+
+        <textarea name="message" rows="4" placeholder="Fikirləriniz..." required></textarea>
+        <button type="submit" class="btn primary">Rəy Göndər</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Reserve -->
+  <form action="https://formspree.io/f/xgovnper" method="POST" class="reservation-form">
+    <h2>☕ Coffee House Rezervasiya</h2>
+
+    <label for="name">Adınız</label>
+    <input type="text" id="name" name="name" placeholder="Adınızı daxil edin" required>
+
+    <label for="phone">Telefon</label>
+    <input type="tel" id="phone" name="phone" placeholder="055 123 45 67" required>
+
+    <label for="date">Tarix</label>
+    <input type="date" id="date" name="date" required>
+
+    <label for="time">Saat (HH:MM)</label>
+    <input type="text" id="time" name="time" placeholder="22:00" pattern="^([01]\d|2[0-3]):([0-5]\d)$" required>
+
+    <label for="note">Qeyd (opsional)</label>
+    <textarea id="note" name="note" placeholder="Əlavə istəkləriniz varsa yazın..."></textarea>
+
+    <button type="submit">Rezervasiya et</button>
+  </form>
+
+  <style>
+    .reservation-form {
+      max-width: 460px;
+      margin: 60px auto;
+      padding: 40px;
+      background: #fff8f0;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+      font-family: 'Segoe UI', sans-serif;
+      color: #3c2a21;
+    }
+
+    .reservation-form h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 24px;
+    }
+
+    .reservation-form label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #3c2a21;
+    }
+
+    .reservation-form input,
+    .reservation-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      background: #fff;
+      color: #3c2a21;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .reservation-form input::placeholder,
+    .reservation-form textarea::placeholder {
+      color: #a08c7a;
+    }
+
+    .reservation-form input:focus,
+    .reservation-form textarea:focus {
+      border-color: #d9a86c;
+      box-shadow: 0 0 6px #d9a86c;
+      outline: none;
+    }
+
+    .reservation-form button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #3c2a21, #d9a86c);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .reservation-form button:hover {
+      background: linear-gradient(135deg, #d9a86c, #3c2a21);
+      transform: scale(1.03);
+    }
+  </style>
+
+
+  <!-- Contact -->
+  <section id="contact" class="section contact">
+    <div class="section-head">
+      <h2>Əlaqə</h2>
+      <p>Bizimlə əlaqə saxla və bizi ziyarət et.</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <p><strong>Ünvan:</strong> Zaqatala, Azerbaijan</p>
+        <p><strong>Telefon:</strong> <a href="tel:+994XXXXXXXXX">+994 70 202 66 22</a></p>
+        <p><strong>E-poçt:</strong> <a href="mailto:info@coffeehousezaqatala.az">info@coffeehousezaqatala.az</a></p>
+        <p><strong>İş saatları:</strong> Hər gün 09:00 – 22:00</p>
+        <div class="social big">
+          <a class="icon" href="https://instagram.com/coffeehouse.zaqatala" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
+              <circle cx="17.5" cy="6.5" r="1.5" />
+            </svg>
+          </a>
+          <a class="icon" href="https://www.tiktok.com/@coffeehouse.zaqatala" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path
+                d="M17 5.24c1.05 1 2.33 1.66 3.73 1.91v3.06c-1.56-.22-3.03-.83-4.29-1.74v6.24c0 3.23-2.71 5.78-5.94 5.28-2.47-.37-4.34-2.52-4.44-5.02-.12-3.16 2.41-5.77 5.55-5.77.31 0 .62 .03 .92 .09v3.13c-.29-.09-.59-.14-.9-.14-1.61 0-2.92 1.31-2.92 2.92s1.31 2.92 2.92 2.92 2.92-1.31 2.92-2.92V3h2.55c.13 .84 .54 1.63 1.2 2.24Z" />
+            </svg>
+          </a>
+          <a class="icon" href="https://www.google.com/maps/place/COFFE+HOUSE+ZAQATALA/@41.6295366,46.6300471,17z"
+            target="_blank" aria-label="Google Maps">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+              <circle cx="12" cy="11" r="2.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="map-embed reveal">
+        <iframe src="https://www.google.com/maps?q=41.6295366,46.6326274&z=17&output=embed" width="100%" height="100%"
+          style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>© Coffee House Zaqatala — Əli Qurbanov Tərəfindən Programlaşdırılıb :)</p>
+    <div class="social">
+      <a href="https://instagram.com/coffeehouse.zaqatala" target="_blank" aria-label="Instagram" class="icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
+          <circle cx="17.5" cy="6.5" r="1.5" />
+        </svg>
+      </a>
+      <a href="https://www.tiktok.com/@coffeehouse.zaqatala" target="_blank" aria-label="TikTok" class="icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path
+            d="M17 5.24c1.05 1 2.33 1.66 3.73 1.91v3.06c-1.56-.22-3.03-.83-4.29-1.74v6.24c0 3.23-2.71 5.78-5.94 5.28-2.47-.37-4.34-2.52-4.44-5.02-.12-3.16 2.41-5.77 5.55-5.77.31 0 .62 .03 .92 .09v3.13c-.29-.09-.59-.14-.9-.14-1.61 0-2.92 1.31-2.92 2.92s1.31 2.92 2.92 2.92 2.92-1.31 2.92-2.92V3h2.55c.13 .84 .54 1.63 1.2 2.24Z" />
+        </svg>
+      </a>
+      <a href="https://www.google.com/maps/place/COFFE+HOUSE+ZAQATALA/@41.6295366,46.6300471,17z" target="_blank"
+        aria-label="Google Maps" class="icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor">
+          <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+          <circle cx="12" cy="11" r="2.5" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

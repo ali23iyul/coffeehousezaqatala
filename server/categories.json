@@ -1,0 +1,34 @@
+[
+  {
+    "id": "cat1",
+    "name": "İsti Qəhvə"
+  },
+  {
+    "id": "cat2",
+    "name": "Soyuq Qəhvə"
+  },
+  {
+    "id": "cat3",
+    "name": "İsti Çay"
+  },
+  {
+    "id": "cat4",
+    "name": "Soyuq Çay"
+  },
+  {
+    "id": "cat5",
+    "name": "Smuzi"
+  },
+  {
+    "id": "cat6",
+    "name": "Limonad"
+  },
+  {
+    "id": "cat7",
+    "name": "Pizzalar"
+  },
+  {
+    "id": "cat8",
+    "name": "Desertlər"
+  }
+]

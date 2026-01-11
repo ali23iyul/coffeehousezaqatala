@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qalereya | Coffee House Zaqatala</title>
+    <meta name="theme-color" content="#1c0f0a" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        /* Internal specific styles for gallery page override if needed */
+        .gallery-page-header {
+            padding: 120px 20px 60px;
+            text-align: center;
+            background: linear-gradient(rgba(28, 15, 10, 0.9), rgba(28, 15, 10, 0.9)), url('https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1600');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+
+<body data-smooth="true">
+    <!-- Custom cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Ambient -->
+    <div class="ambient"></div>
+    <div class="grain"></div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="brand">
+            <span class="logo">☕</span>
+            <span class="name">Coffee House Zaqatala</span>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Ana Səhifə</a>
+            <a href="menu.html">Menyu</a>
+            <a href="#contact">Əlaqə</a>
+        </nav>
+    </header>
+
+    <section class="gallery-page-header">
+        <h1 class="headline">Qalereya</h1>
+        <p class="sub">Atmosfer, Dadlar və Bizim Komanda</p>
+    </section>
+
+    <section class="section">
+        <div class="gallery-grid-full reveal">
+            <!-- Dynamic Gallery -->
+        </div>
+
+        <script>
+            const galleryGrid = document.querySelector('.gallery-grid-full');
+            if (galleryGrid) {
+                fetch('http://localhost:3000/api/gallery')
+                    .then(r => r.json())
+                    .then(images => {
+                        if (images.length > 0) {
+                            galleryGrid.innerHTML = images.map(img => {
+                                // Simple logic to randomize layout interest
+                                const classes = ['g-item'];
+                                if (Math.random() > 0.8) classes.push('wide');
+                                else if (Math.random() > 0.8) classes.push('tall');
+
+                                return `
+                                <div class="${classes.join(' ')}">
+                                    <img src="${img.url}" alt="Gallery Image" loading="lazy">
+                                </div>
+                            `;
+                            }).join('');
+                        } else {
+                            galleryGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;">Qalereya boşdur.</p>';
+                        }
+                    })
+                    .catch(e => console.error(e));
+            }
+        </script>
+        </div>
+
+        <div class="back-home" style="margin-top: 60px;">
+            <a href="index.html" class="btn ghost">← Ana səhifəyə qayıt</a>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>© Coffee House Zaqatala</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

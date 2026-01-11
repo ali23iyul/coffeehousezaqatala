@@ -1,0 +1,366 @@
+[
+  {
+    "id": "hc1",
+    "category": "İsti Qəhvə",
+    "name": "Espresso",
+    "price": "2.40 AZN",
+    "desc": "Kısa çıxım, güclü və konsentrat espresso."
+  },
+  {
+    "id": "hc2",
+    "category": "İsti Qəhvə",
+    "name": "Doppio",
+    "price": "3.00 AZN",
+    "desc": "İki shot espresso ilə daha güclü bədən."
+  },
+  {
+    "id": "hc3",
+    "category": "İsti Qəhvə",
+    "name": "Americano",
+    "price": "3.00 AZN",
+    "desc": "Espresso üzərinə isti su — təmiz, yüngül finiş."
+  },
+  {
+    "id": "hc4",
+    "category": "İsti Qəhvə",
+    "name": "Double Americano",
+    "price": "3.30 AZN",
+    "desc": "İki shot espresso, daha dərin profil."
+  },
+  {
+    "id": "hc5",
+    "category": "İsti Qəhvə",
+    "name": "Americano süd",
+    "price": "3.60 AZN",
+    "desc": "Americano və süd — yumşaq balans."
+  },
+  {
+    "id": "hc6",
+    "category": "İsti Qəhvə",
+    "name": "Macchiato",
+    "price": "3.00 AZN",
+    "desc": "Espresso üzərində incə süd köpüyü."
+  },
+  {
+    "id": "hc7",
+    "category": "İsti Qəhvə",
+    "name": "Cappuccino",
+    "price": "3.60 AZN",
+    "desc": "Qalın köpük, balanslı espresso və süd."
+  },
+  {
+    "id": "hc8",
+    "category": "İsti Qəhvə",
+    "name": "Latte",
+    "price": "4.00 AZN",
+    "desc": "Kremli süd və yumşaq espresso."
+  },
+  {
+    "id": "hc9",
+    "category": "İsti Qəhvə",
+    "name": "Latte sirob ilə",
+    "price": "4.70 AZN",
+    "desc": "Seçilmiş siroblarla aromatik latte."
+  },
+  {
+    "id": "hc10",
+    "category": "İsti Qəhvə",
+    "name": "Latte Spanish (qatlaşdırılmış süd)",
+    "price": "4.70 AZN",
+    "desc": "Qatlaşdırılmış süd ilə daha şirin latte."
+  },
+  {
+    "id": "hc11",
+    "category": "İsti Qəhvə",
+    "name": "Mocha",
+    "price": "5.00 AZN",
+    "desc": "Espresso + süd + şokolad — zərif şirinlik."
+  },
+  {
+    "id": "hc12",
+    "category": "İsti Qəhvə",
+    "name": "Raf",
+    "price": "4.70 AZN",
+    "desc": "Kremli tekstura, vanil notları."
+  },
+  {
+    "id": "hc13",
+    "category": "İsti Qəhvə",
+    "name": "İsti şokolad",
+    "price": "4.00 / 5.00 AZN",
+    "desc": "Klassik isti şokolad (iki ölçü)."
+  },
+  {
+    "id": "hc14",
+    "category": "İsti Qəhvə",
+    "name": "Darçınlı süd",
+    "price": "4.00 AZN",
+    "desc": "Darçın aroması ilə yumşaq içim."
+  },
+  {
+    "id": "hc15",
+    "category": "İsti Qəhvə",
+    "name": "Ballı süd",
+    "price": "4.00 AZN",
+    "desc": "Bal ilə şirinləşdirilmiş süd."
+  },
+  {
+    "id": "lem1",
+    "category": "Limonad",
+    "name": "Giləmeyvəli limonad",
+    "price": "4.00 AZN",
+    "desc": "Limon suyu, giləmeyvə siropu, buz"
+  },
+  {
+    "id": "lem2",
+    "category": "Limonad",
+    "name": "Tropik limonad",
+    "price": "4.00 AZN",
+    "desc": "Tropik meyvə siropları, limon, buz"
+  },
+  {
+    "id": "lem3",
+    "category": "Limonad",
+    "name": "Mohito",
+    "price": "4.50 AZN",
+    "desc": "Nanə, limon, soda, buz"
+  },
+  {
+    "id": "lem4",
+    "category": "Limonad",
+    "name": "Mohito çiyələkli",
+    "price": "5.00 AZN",
+    "desc": "Çiyələk siropu, nanə, limon, buz"
+  },
+  {
+    "id": "lem5",
+    "category": "Limonad",
+    "name": "Mohito tropik",
+    "price": "5.00 AZN",
+    "desc": "Tropik meyvə siropu, nanə, limon"
+  },
+  {
+    "id": "lem6",
+    "category": "Limonad",
+    "name": "Mohito malinalı",
+    "price": "5.00 AZN",
+    "desc": "Malina siropu, nanə, limon, buz"
+  },
+  {
+    "id": "lem7",
+    "category": "Limonad",
+    "name": "Giləmeyvəli mohito",
+    "price": "5.00 AZN",
+    "desc": "Qarışıq giləmeyvə, nanə, limon"
+  },
+  {
+    "id": "lem8",
+    "category": "Limonad",
+    "name": "Portağal fresh",
+    "price": "6.00 AZN",
+    "desc": "Təzə sıxılmış portağal şirəsi"
+  },
+  {
+    "id": "lem9",
+    "category": "Limonad",
+    "name": "Alma fresh",
+    "price": "5.00 AZN",
+    "desc": "Təzə sıxılmış alma şirəsi"
+  },
+  {
+    "id": "sm1",
+    "category": "Smuzi",
+    "name": "Giləmeyvəli smuzi",
+    "price": "6.00 AZN",
+    "desc": "Malina, çiyələk, moruq"
+  },
+  {
+    "id": "sm2",
+    "category": "Smuzi",
+    "name": "Yaşıl tərəvəzli smuzi",
+    "price": "5.00 AZN",
+    "desc": "Alma, xiyar"
+  },
+  {
+    "id": "sm3",
+    "category": "Smuzi",
+    "name": "Qırmızı tərəvəzli smuzi",
+    "price": "4.00 AZN",
+    "desc": "Çuğundur, yerkökü"
+  },
+  {
+    "id": "sm4",
+    "category": "Smuzi",
+    "name": "Tropik smuzi",
+    "price": "6.00 AZN",
+    "desc": "Manqo, banan, portağal"
+  },
+  {
+    "id": "sm5",
+    "category": "Smuzi",
+    "name": "Avokado-banan smuzi",
+    "price": "6.00 AZN",
+    "desc": "Avokado, banan"
+  },
+  {
+    "id": "sm6",
+    "category": "Smuzi",
+    "name": "Narıncı smuzi",
+    "price": "5.00 AZN",
+    "desc": "Alma, yerkökü, portağal"
+  },
+  {
+    "id": "cc1",
+    "category": "Soyuq Qəhvə",
+    "name": "Buzlu americano",
+    "price": "3.00 AZN",
+    "desc": "Soyuq su və buzla tərtəmiz dad."
+  },
+  {
+    "id": "cc2",
+    "category": "Soyuq Qəhvə",
+    "name": "Buzlu latte",
+    "price": "4.00 AZN",
+    "desc": "Buzla sərinlədici, kremli latte."
+  },
+  {
+    "id": "cc3",
+    "category": "Soyuq Qəhvə",
+    "name": "Buzlu latte sirob ilə",
+    "price": "4.70 AZN",
+    "desc": "Seçilmiş siroblarla aromatik buzlu latte."
+  },
+  {
+    "id": "cc4",
+    "category": "Soyuq Qəhvə",
+    "name": "Coffee glisse",
+    "price": "4.60 AZN",
+    "desc": "Espresso üzərinə dondurma."
+  },
+  {
+    "id": "cc5",
+    "category": "Soyuq Qəhvə",
+    "name": "Buzlu mocha",
+    "price": "5.00 AZN",
+    "desc": "Şokoladlı, sərinlədici mocha."
+  },
+  {
+    "id": "cc6",
+    "category": "Soyuq Qəhvə",
+    "name": "Frappe",
+    "price": "4.70 AZN",
+    "desc": "Köpüklü, sərin qəhvə içkisi."
+  },
+  {
+    "id": "cc7",
+    "category": "Soyuq Qəhvə",
+    "name": "Strawberry iced latte",
+    "price": "5.00 AZN",
+    "desc": "Çiyələk notları ilə buzlu latte."
+  },
+  {
+    "id": "cc8",
+    "category": "Soyuq Qəhvə",
+    "name": "Orange iced latte",
+    "price": "5.00 AZN",
+    "desc": "Portağal aromalı buzlu latte."
+  },
+  {
+    "id": "cc9",
+    "category": "Soyuq Qəhvə",
+    "name": "Buzlu raf",
+    "price": "5.00 AZN",
+    "desc": "Kremli rafın soyuq versiyası."
+  },
+  {
+    "id": "cc10",
+    "category": "Soyuq Qəhvə",
+    "name": "Affogato (dondurmalı)",
+    "price": "6.00 AZN",
+    "desc": "Espresso + vanil dondurma."
+  },
+  {
+    "id": "ht1",
+    "category": "İsti Çay",
+    "name": "Sadə çay (fincan / çaydan)",
+    "price": "2.00 / 5.00 AZN",
+    "desc": "Klassik, yüngül dəmləmə."
+  },
+  {
+    "id": "ht2",
+    "category": "İsti Çay",
+    "name": "Yaşıl çay (fincan / çaydan)",
+    "price": "2.00 / 6.00 AZN",
+    "desc": "Təzə, otabənzər notlar."
+  },
+  {
+    "id": "ht3",
+    "category": "İsti Çay",
+    "name": "Jasmin çayı (fincan / çaydan)",
+    "price": "2.00 / 6.00 AZN",
+    "desc": "Jasmin ətirli incə çay."
+  },
+  {
+    "id": "ht4",
+    "category": "İsti Çay",
+    "name": "Zəncəfilli çay (fincan / çaydan)",
+    "price": "2.00 / 6.00 AZN",
+    "desc": "İsitici zəncəfil aroması."
+  },
+  {
+    "id": "ht5",
+    "category": "İsti Çay",
+    "name": "Lavanda çayı (fincan / çaydan)",
+    "price": "2.00 / 6.00 AZN",
+    "desc": "Rahatladıcı lavanda notları."
+  },
+  {
+    "id": "ht6",
+    "category": "İsti Çay",
+    "name": "Qaraçınkalı (oblepixa) çayı",
+    "price": "3.00 / 7.00 AZN",
+    "desc": "Turşumsu giləmeyvə enerjisi."
+  },
+  {
+    "id": "ht7",
+    "category": "İsti Çay",
+    "name": "İt burnu çayı",
+    "price": "3.00 / 7.00 AZN",
+    "desc": "C vitamini zəngin meyvə notları."
+  },
+  {
+    "id": "ht8",
+    "category": "İsti Çay",
+    "name": "Yemişan çayı",
+    "price": "3.00 / 7.00 AZN",
+    "desc": "Meyvəli, yumşaq turşuluq."
+  },
+  {
+    "id": "ct1",
+    "category": "Soyuq Çay",
+    "name": "Buzlu çay limon ilə",
+    "price": "4.00 AZN",
+    "desc": "Təzə limonla sərinlədici."
+  },
+  {
+    "id": "ct2",
+    "category": "Soyuq Çay",
+    "name": "Buzlu çay şaftalı ilə",
+    "price": "4.00 AZN",
+    "desc": "Şaftalı aromalı yüngül şirinlik."
+  },
+  {
+    "id": "ct3",
+    "category": "Soyuq Çay",
+    "name": "Buzlu çay giləmeyvə ilə",
+    "price": "4.00 AZN",
+    "desc": "Giləmeyvə notları ilə təravət."
+  },
+  {
+    "id": "pz1",
+    "category": "Pizzalar",
+    "name": "Margarita",
+    "price": "12.00 AZN",
+    "desc": "Mozzarella, pomidor sousu, reyhan."
+  }
+]

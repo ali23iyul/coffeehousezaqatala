@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menyu • Coffee House</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+  <style>
+    /* Menu Specific Overrides for that "WOW" factor */
+    :root {
+      --gold: #d4af37;
+      --dark-gold: #aa8c2c;
+      --bg-dark: #0a0a0a;
+      --card-surface: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(212, 175, 55, 0.2);
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 20%);
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Hero / Header Area */
+    .menu-header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      position: relative;
+    }
+
+    .menu-title {
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    .menu-subtitle {
+      color: #888;
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Category Navigation */
+    .category-nav-container {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      padding: 10px 0;
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .category-nav {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 8px 24px;
+      background: rgba(20, 20, 20, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      max-width: 95vw;
+      scrollbar-width: none;
+      /* Hide scrollbar Firefox */
+    }
+
+    .category-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      background: transparent;
+      color: rgba(255, 255, 255, 0.6);
+      border: 1px solid transparent;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+
+    .cat-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .cat-btn.active {
+      color: #000;
+      background: var(--gold);
+      font-weight: 600;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Grid Layout */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* Menu Card */
+    .menu-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .item-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .item-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+      background: rgba(212, 175, 55, 0.1);
+      padding: 6px 12px;
+      border-radius: 12px;
+    }
+
+    .item-desc {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Section Dividers */
+    .category-section {
+      grid-column: 1 / -1;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .cat-title {
+      font-size: 2rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .cat-line {
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      flex: 1;
+      opacity: 0.3;
+    }
+
+    /* Loading State */
+    .loading {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin-top: 50px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        opacity: 0.5;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0.5;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-title {
+        font-size: 2.5rem;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .cat-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="menu-header">
+    <h1 class="menu-title">Ləzzət Dünyası</h1>
+    <p class="menu-subtitle">Hər qurtumda və hər loxmada mükəmməllik. Bizim xüsusi reseptlərimizlə hazırlanan menyumuzu
+      kəşf edin.</p>
+  </header>
+
+  <div class="category-nav-container">
+    <nav class="category-nav" id="cat-nav">
+      <!-- Dynamic Buttons Will Go Here -->
+    </nav>
+  </div>
+
+  <main class="menu-grid" id="menu-grid">
+    <div class="loading">Menyu Yüklənir...</div>
+  </main>
+
+  <a href="index.html"
+    style="position: fixed; bottom: 30px; left: 30px; background: rgba(0,0,0,0.6); color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.1); z-index: 999;">←
+    Ana Səhifə</a>
+
+  <script>
+    const API_URL = '/api'; // Relative path for Vercel & Proxy
+    const grid = document.getElementById('menu-grid');
+    const nav = document.getElementById('cat-nav');
+
+    let allItems = [];
+    let categories = [];
+
+    async function init() {
+      try {
+        // Fetch both Categories and Menu Items
+        const [catRes, menuRes] = await Promise.all([
+          fetch(`${API_URL}/categories`),
+          fetch(`${API_URL}/menu`)
+        ]);
+
+        categories = await catRes.json();
+        allItems = await menuRes.json();
+
+        // If categories are empty (first run), maybe add fallback or just render items
+        renderNav();
+        filterMenu('Hamsı'); // Changed from renderMenu to filterMenu
+      } catch (e) {
+        console.error(e);
+        grid.innerHTML = '<p style="text-align:center;color:red;grid-column:1/-1;">Xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.</p>';
+      }
+    }
+
+    function renderNav() {
+      let html = '<button class="cat-btn active" onclick="filterMenu(\'Hamsı\')">Hamsı</button>';
+      categories.forEach(cat => {
+        html += `<button class="cat-btn" onclick="filterMenu('${cat.name}')">${cat.name}</button>`;
+      });
+      nav.innerHTML = html;
+    }
+
+    window.filterMenu = function (filterCat) {
+      // Update Active State
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent === filterCat);
+      });
+
+      // If 'Hamsı', we grouped by category
+      if (filterCat === 'Hamsı') {
+        let html = '';
+
+        categories.forEach(cat => {
+          // Filter items that match this category name
+          // Note: ensure data consistency manually if names change, or use IDs in future
+          const items = allItems.filter(i => {
+            // Handle legacy data map if needed, OR just match string
+            return i.category === cat.name || normalizeLegacy(i.category) === cat.name;
+          });
+
+          if (items.length === 0) return;
+
+          html += `
+                        <div class="category-section">
+                            <h2 class="cat-title">${cat.name}</h2>
+                            <div class="cat-line"></div>
+                        </div>
+                    `;
+          items.forEach(item => html += createCard(item));
+        });
+        grid.innerHTML = html;
+      } else {
+        // Single Category View
+        const items = allItems.filter(i => i.category === filterCat || normalizeLegacy(i.category) === filterCat);
+        let html = `
+                    <div class="category-section">
+                        <h2 class="cat-title">${filterCat}</h2>
+                        <div class="cat-line"></div>
+                    </div>
+                `;
+        items.forEach(item => html += createCard(item));
+        grid.innerHTML = html;
+      }
+    }
+
+    // Helper to match old data (e.g. 'hot-coffee') to new Names ('İsti Qəhvə')
+    // Only needed if old data still exists in menu.json
+    function normalizeLegacy(catKey) {
+      const map = {
+        'hot-coffee': 'İsti Qəhvə',
+        'cold-coffee': 'Soyuq Qəhvə',
+        'hot-tea': 'İsti Çay',
+        'cold-tea': 'Soyuq Çay',
+        'smoothies': 'Smuzi',
+        'lemonade': 'Limonad',
+        'desert': 'Desertlər'
+      };
+      return map[catKey] || catKey;
+    }
+    function createCard(item) {
+      return `
+                <div class="menu-card">
+                    <div class="card-top">
+                        <h3 class="item-name">${item.name}</h3>
+                        <span class="item-price">${item.price}</span>
+                    </div>
+                    <p class="item-desc">${item.desc || 'Təsvir yoxdur.'}</p>
+                </div>
+            `;
+    }
+
+    init();
+  </script>
+</body>
+
+</html>
