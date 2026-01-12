@@ -486,6 +486,22 @@
             }
         }
 
+        async function safeFetch(url, options) {
+            const res = await fetch(url, options);
+            if (!res.ok) {
+                const text = await res.text();
+                throw new Error(text || `Server Error: ${res.status}`);
+            }
+            const text = await res.text();
+            if (!text) return {}; // Handle empty response gracefully
+            try {
+                return JSON.parse(text);
+            } catch (e) {
+                console.error("Invalid JSON:", text);
+                throw new Error("Serverdən gələn məlumat yanlışdır (JSON Xətası).");
+            }
+        }
+
         async function login() {
             const u = document.getElementById('username').value;
             const p = document.getElementById('password').value;
@@ -497,13 +513,12 @@
             btn.disabled = true;
 
             try {
-                const res = await fetch(`${API}/login`, {
+                const data = await safeFetch(`${API}/login`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ username: u, password: p })
                 });
 
-                const data = await res.json();
                 if (data.success) {
                     localStorage.setItem('admin_token', data.token);
                     document.getElementById('login-screen').style.display = 'none';
@@ -547,19 +562,16 @@
         }
 
         async function loadCats() {
-            const res = await fetch(`${API}/categories`);
-            categories = await res.json();
+            categories = await safeFetch(`${API}/categories`);
         }
 
         async function loadMenu() {
-            const res = await fetch(`${API}/menu`);
-            menuItems = await res.json();
+            menuItems = await safeFetch(`${API}/menu`);
         }
 
         let galleryItems = [];
         async function loadGal() {
-            const res = await fetch(`${API}/gallery`);
-            galleryItems = await res.json();
+            galleryItems = await safeFetch(`${API}/gallery`);
         }
 
         // --- RENDER ---
@@ -735,8 +747,7 @@
         let specials = [];
         async function loadSpecials() {
             try {
-                const res = await fetch(`${API}/specials`);
-                specials = await res.json();
+                specials = await safeFetch(`${API}/specials`);
             } catch (e) { console.error(e); }
         }
 
