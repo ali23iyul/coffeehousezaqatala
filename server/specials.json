@@ -1,0 +1,16 @@
+[
+    {
+        "id": "sp1",
+        "title": "Karamel Latte + Kroassan",
+        "desc": "Şirin karamel notları və təzə kroassanla mükəmməl səhər dəsti.",
+        "price": "7 AZN",
+        "image": "https://images.unsplash.com/photo-1517701604599-bb29b5c7dd9b?auto=format&fit=crop&w=500&q=60"
+    },
+    {
+        "id": "sp2",
+        "title": "Americano + Brownie",
+        "desc": "Güclü dad və şokoladlı desertlə balanslı təcrübə.",
+        "price": "6 AZN",
+        "image": "https://images.unsplash.com/photo-1550950158-d0d960dff51b?auto=format&fit=crop&w=500&q=60"
+    }
+]

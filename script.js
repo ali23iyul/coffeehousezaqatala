@@ -1,6 +1,10 @@
-// Helpers
 const $ = sel => document.querySelector(sel);
 const $$ = sel => document.querySelectorAll(sel);
+
+// API Base URL
+const API_BASE = (window.location.protocol === 'file:' || window.location.hostname === 'localhost')
+  ? 'http://localhost:3000/api'
+  : '/api';
 
 // Custom cursor (safe if elements missing)
 const dot = $('.cursor-dot');
@@ -155,7 +159,7 @@ if (form) {
     };
 
     try {
-      const res = await fetch('/api/reserve', {
+      const res = await fetch(`${API_BASE}/reserve`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -178,7 +182,7 @@ if (form) {
 // --- Dynamic Gallery Slider (Index) ---
 const slidesContainer = document.querySelector('.slides');
 if (slidesContainer) {
-  fetch('/api/gallery')
+  fetch(`${API_BASE}/gallery`)
     .then(r => r.json())
     .then(images => {
       if (images.length > 0) {
@@ -240,7 +244,7 @@ function createReviewCard(name, rating, message, isNew = false) {
 document.addEventListener('DOMContentLoaded', () => {
   const feedbackForm = document.getElementById('feedback-form');
   const reviewsContainer = document.getElementById('reviews-container');
-  const API_URL = '/api/reviews';
+  const API_URL = `${API_BASE}/reviews`;
 
   // Load reviews from backend
   async function loadReviews() {
@@ -304,5 +308,41 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-});
 
+  // --- Load Specials ---
+  async function loadSpecials() {
+    const specialsContainer = document.getElementById('specials-container');
+    if (specialsContainer) {
+      try {
+        const res = await fetch(`${API_BASE}/specials`);
+        if (!res.ok) throw new Error('Server not reachable');
+        const data = await res.json();
+
+        if (data.length > 0) {
+          specialsContainer.innerHTML = data.map(s => `
+            <article class="special-card reveal in">
+              <div class="ribbon">Özəl</div>
+              ${s.image ? `<img src="${s.image}" alt="${s.title}">` : ''}
+              <div class="special-content">
+                  <h3>${s.title}</h3>
+                  <p>${s.desc}</p>
+                  <span class="deal">${s.price}</span>
+              </div>
+            </article>
+          `).join('');
+        } else {
+          specialsContainer.innerHTML = '<p style="text-align:center; color:var(--text-light); col-span:3;">Hazırda xüsusi təklif yoxdur.</p>';
+        }
+      } catch (e) {
+        console.error("Specials error:", e);
+        const specialsContainer = document.getElementById('specials-container');
+        if (specialsContainer) {
+          specialsContainer.innerHTML = '<p style="text-align:center; color:var(--text-light); col-span:3;">Xüsusi təkliflər yüklənə bilmədi.</p>';
+        }
+      }
+    }
+  }
+
+  // Call loadSpecials
+  loadSpecials();
+});

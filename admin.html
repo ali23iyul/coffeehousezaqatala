@@ -283,6 +283,7 @@
             <input type="password" id="password" placeholder="Parol">
             <button onclick="login()">Daxil ol</button>
             <p id="error-msg" style="color:red; margin-top:10px; display:none;"></p>
+            <p id="server-status" style="margin-top:20px; font-size:12px; color:#666;">Server: Yoxlanılır...</p>
         </div>
     </div>
 
@@ -290,8 +291,9 @@
     <div id="app-layout">
         <aside>
             <div class="brand">Coffee House</div>
-            <button class="nav-btn active" onclick="showSection('menu-sec')">Menyu İdarəsi</button>
+            <button class="nav-btn" onclick="showSection('menu-sec')">Menyu İdarəsi</button>
             <button class="nav-btn" onclick="showSection('gal-sec')">Qalereya</button>
+            <button class="nav-btn" onclick="showSection('specials-sec')">Özəl Təkliflər</button>
             <button class="nav-btn" onclick="showSection('res-sec')">Rezervasiyalar</button>
             <button class="nav-btn" onclick="showSection('rev-sec')">Rəylər</button>
             <button class="nav-btn logout" onclick="logout()">Çıxış</button>
@@ -353,6 +355,41 @@
                     <div id="gallery-grid"
                         style="display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px;">
                         <!-- Gallery Items -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SPECIALS SECTION -->
+            <section id="specials-sec" style="display:none;">
+                <h1>Günlük Özəl Təkliflər</h1>
+                <p style="color:var(--text-light); margin-bottom:20px;">Buraya əlavə etdiyiniz məhsullar Ana Səhifədə
+                    "Günün
+                    Spesialları" bölməsində görünəcək.</p>
+
+                <div class="prod-area" style="height:auto; display:flex; flex-direction:column; gap:20px;">
+                    <!-- Add Form -->
+                    <div class="inline-form"
+                        style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; background:var(--bg); padding:15px; border-radius:12px; border:1px solid var(--border);">
+                        <input type="text" id="sp-title" placeholder="Başlıq (məs: Səhər Yeməyi)"
+                            style="grid-column: span 1;">
+                        <input type="text" id="sp-price" placeholder="Qiymət (məs: 7 AZN)" style="grid-column: span 1;">
+                        <input type="text" id="sp-desc" placeholder="Təsvir (qısa məlumat)"
+                            style="grid-column: span 2;">
+                        <input type="text" id="sp-image" placeholder="Şəkil URL (Unsplash və ya digər link)"
+                            style="grid-column: span 2;">
+                        <button onclick="addSpecial()"
+                            style="grid-column: span 2; background:var(--accent); color:black; font-weight:bold;">Təklifi
+                            Giriş
+                            Et</button>
+                    </div>
+
+                    <hr style="border:0; border-top:1px solid var(--border); width:100%;">
+
+                    <!-- List -->
+                    <h3 style="margin:0;">Aktiv Təkliflər:</h3>
+                    <div id="specials-list"
+                        style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px;">
+                        <!-- Specials will be loaded here -->
                     </div>
                 </div>
             </section>
@@ -421,37 +458,71 @@
     </div>
 
     <script>
-        const API = '/api';
+        const API = (window.location.protocol === 'file:' || window.location.hostname === 'localhost')
+            ? 'http://localhost:3000/api'
+            : '/api';
         let categories = [];
         let menuItems = [];
         let currentFilterCat = null; // null = all
 
         // --- AUTH ---
-        function checkAuth() {
-            if (localStorage.getItem('admin_token')) {
+        async function checkAuth() {
+            // PING CHECK
+            const statusEl = document.getElementById('server-status');
+            try {
+                // Quick ping to see if server is alive
+                await fetch(`${API}/categories`);
+                if (statusEl) { statusEl.textContent = 'Server: Qoşulub (Online)'; statusEl.style.color = 'var(--success)'; }
+            } catch (e) {
+                if (statusEl) { statusEl.textContent = 'Server: Xəta (Offline) - Serveri işə salın!'; statusEl.style.color = 'var(--danger)'; }
+                console.error("Ping Failed:", e);
+            }
+
+            const token = localStorage.getItem('admin_token');
+            if (token) {
                 document.getElementById('login-screen').style.display = 'none';
                 document.getElementById('app-layout').style.display = 'flex';
-                initData();
+                await initData();
             }
         }
 
         async function login() {
             const u = document.getElementById('username').value;
             const p = document.getElementById('password').value;
+
+            // Visual feedback
+            const btn = document.querySelector('#login-screen button');
+            const originalText = btn.textContent;
+            btn.textContent = "Gözləyin...";
+            btn.disabled = true;
+
             try {
                 const res = await fetch(`${API}/login`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ username: u, password: p })
                 });
-                const d = await res.json();
-                if (d.success) {
-                    localStorage.setItem('admin_token', d.token);
-                    checkAuth();
+
+                const data = await res.json();
+                if (data.success) {
+                    localStorage.setItem('admin_token', data.token);
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('app-layout').style.display = 'flex';
+                    await initData();
                 } else {
-                    alert(d.message);
+                    const errEl = document.getElementById('error-msg');
+                    errEl.textContent = "Xəta: " + (data.message || 'Giriş səhvdir!');
+                    errEl.style.display = 'block';
                 }
-            } catch (e) { console.error(e); }
+            } catch (err) {
+                console.error(err);
+                const errEl = document.getElementById('error-msg');
+                errEl.textContent = 'Bağlantı Xətası: ' + err.message;
+                errEl.style.display = 'block';
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
         }
 
         function logout() {
@@ -468,10 +539,11 @@
 
         // --- DATA LOAD ---
         async function initData() {
-            await Promise.all([loadCats(), loadMenu(), loadRes(), loadRev(), loadGal()]);
+            await Promise.all([loadCats(), loadMenu(), loadRes(), loadRev(), loadGal(), loadSpecials()]);
             renderCats();
             renderMenu();
             renderGal();
+            renderSpecials();
         }
 
         async function loadCats() {
@@ -657,6 +729,59 @@
         async function delRev(id) {
             await fetch(`${API}/reviews/${id}`, { method: 'DELETE' });
             loadRev();
+        }
+
+        // --- SPECIALS LOGIC ---
+        let specials = [];
+        async function loadSpecials() {
+            try {
+                const res = await fetch(`${API}/specials`);
+                specials = await res.json();
+            } catch (e) { console.error(e); }
+        }
+
+        function renderSpecials() {
+            const container = document.getElementById('specials-list');
+            container.innerHTML = specials.map(s => `
+                <div style="background:var(--bg); border:1px solid var(--border); padding:15px; border-radius:8px; position:relative;">
+                    <button onclick="delSpecial('${s.id}')" style="position:absolute; top:5px; right:5px; background:red; color:white; padding:2px 8px; font-size:12px;">X</button>
+                    ${s.image ? `<img src="${s.image}" style="width:100%; height:120px; object-fit:cover; border-radius:4px; margin-bottom:10px;">` : ''}
+                    <h3 style="color:var(--primary);">${s.title}</h3>
+                    <p style="font-size:14px; color:var(--text-light);">${s.desc}</p>
+                    <b style="display:block; margin-top:5px; color:var(--accent);">${s.price}</b>
+                </div>
+            `).join('');
+        }
+
+        async function addSpecial() {
+            const title = document.getElementById('sp-title').value;
+            const desc = document.getElementById('sp-desc').value;
+            const price = document.getElementById('sp-price').value;
+            const image = document.getElementById('sp-image').value;
+
+            if (!title || !price) return alert("Başlıq və Qiymət vacibdir!");
+
+            await fetch(`${API}/specials`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, desc, price, image })
+            });
+
+            // Clear
+            document.getElementById('sp-title').value = '';
+            document.getElementById('sp-desc').value = '';
+            document.getElementById('sp-price').value = '';
+            document.getElementById('sp-image').value = '';
+
+            await loadSpecials();
+            renderSpecials();
+        }
+
+        async function delSpecial(id) {
+            if (!confirm("Silinsin?")) return;
+            await fetch(`${API}/specials/${id}`, { method: 'DELETE' });
+            await loadSpecials();
+            renderSpecials();
         }
 
         // Init
