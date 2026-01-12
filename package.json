@@ -4,7 +4,7 @@
     "description": "Simple backend for Coffee House reviews",
     "main": "server.js",
     "scripts": {
-        "start": "node server/server.js"
+        "start": "node api/index.js"
     },
     "dependencies": {
         "body-parser": "^1.20.2",
